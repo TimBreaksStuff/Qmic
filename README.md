@@ -47,8 +47,9 @@ defaults read com.qmic.Qmic                          # inspect persisted priorit
 ## Status
 
 Phases 0–4 of the plan are implemented: the device layer, the enforcement loop, the priority
-menu, volume/gain/mute, per-device ignore, launch at login and settings. Aggregate devices
-(phase 5) and signing/notarization/App Store distribution (phase 6, needs full Xcode) are not.
+menu, volume/gain/mute, per-device ignore, launch at login and settings. Signing, notarization and
+App Store distribution (phase 5, needs full Xcode) are not — it is ad-hoc signed, which is fine for
+running it yourself.
 
 The menu and settings follow the visual redesign. Reordering does **not** use `List`/`.onMove`:
 see the note in [implement.md](implement.md#drag-reordering-inside-a-menubarextra).

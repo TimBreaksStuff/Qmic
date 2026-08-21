@@ -15,7 +15,7 @@ So the whole app is one loop:
 2. Compute the highest-priority device that is currently present, per direction (input/output).
 3. If it isn't the system default, make it the default.
 
-Everything else (volume slider, mic gain, aggregates, AirPlay) is garnish on top of that loop.
+Everything else (volume slider, mic gain, AirPlay) is garnish on top of that loop.
 
 ## Stack
 
@@ -115,17 +115,14 @@ the menu and from priority resolution.
 Launch at login, a settings window, and a first-run state that is not an empty menu — seed the
 priority list with the devices currently present, in their current default order.
 
-### Phase 5 — aggregates (optional, ~3h)
-`AudioHardwareCreateAggregateDevice` with `kAudioAggregateDeviceSubDeviceListKey` for
-two-headphones-at-once, drift compensation on the non-master subdevice. Genuinely fiddly, and it is
-the feature fewest people use — don't build it before someone asks.
-
-### Phase 6 — distribution (only if shipping)
+### Phase 5 — distribution (only if shipping) — *not started*
 Needs full Xcode: App Store sandbox entitlement, signing, notarization, screenshots. Localization
 too — SoundAnchor ships 15 languages; strings extraction is cheap, translation is not.
 
 ## Deliberately skipped
 
+- **Aggregate devices** (playing to two headphones at once). Not wanted — audio goes to exactly one
+  device at a time.
 - **AirPlay speakers.** They only appear as CoreAudio devices while selected, so priority ordering
   over them needs a different mechanism than the main loop. Add if it turns out to matter to you.
 - **Per-app audio routing.** Different product, needs an audio driver.
