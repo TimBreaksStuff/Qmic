@@ -1,3 +1,5 @@
 .build/
 Qmic.app/
 .DS_Store
+bin/
+obj/

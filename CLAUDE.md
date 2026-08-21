@@ -21,8 +21,9 @@
 
 ## Project facts
 
-**What:** Qmic — a macOS menu bar app that keeps the default audio input and output on the device
-you prefer, instead of whatever connected most recently. Clone of SoundAnchor. Design and
+**What:** Qmic — a macOS menu bar app (and a Windows tray port under `windows/`) that keeps the
+default audio input and output on the device you prefer, instead of whatever connected most
+recently. Clone of SoundAnchor. Design and
 reasoning live in `implement.md`; usage in `README.md`.
 
 **Stack:** Swift 6, SwiftUI (`MenuBarExtra`), CoreAudio HAL directly, SwiftPM. macOS 13+. No
@@ -34,6 +35,7 @@ build:  swift build -c release
 bundle: make bundle          # assembles ad-hoc-signed Qmic.app
 run:    make run             # bundle + open
 dev:    make install         # copy to /Applications and relaunch
+win:    dotnet build -c Release windows/Qmic.Windows   # the Windows port, .NET 9 SDK
 test:   none yet             # `./Qmic.app/Contents/MacOS/Qmic --devices` is the smoke check
 lint:   none
 ```
@@ -46,10 +48,11 @@ Sources/Qmic/Preferences.swift     UserDefaults: priority lists, ignore set, tim
 Sources/Qmic/MenuContent.swift     the menu bar panel
 Sources/Qmic/SettingsView.swift    settings form   SettingsWindow.swift  hand-managed NSWindow
 Sources/Qmic/QmicApp.swift         App/scene       main.swift  entry + --devices/--login-item
+windows/Qmic.Windows/             the Windows port (C#/.NET 9, WinForms + WASAPI) — see windows/README.md
 ```
-One flat module — small enough that per-module folders and READMEs would be overhead.
+One flat module per platform — small enough that per-module folders and READMEs would be overhead.
 
-**Off-limits:** `.build/`, `Qmic.app/`, `Package.resolved` (unless adding a dependency).
+**Off-limits:** `.build/`, `Qmic.app/`, `windows/**/bin/`, `windows/**/obj/`, `Package.resolved` (unless adding a dependency).
 
 **Gotchas:**
 - The repo path contains spaces (`05 - Qmic`). Quote every shell path in the Makefile.

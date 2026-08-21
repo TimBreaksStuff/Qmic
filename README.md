@@ -15,6 +15,8 @@ make run        # bundle + open
 make install    # copy to /Applications and launch
 ```
 
+There is a Windows port in [windows/](windows/README.md) — C#/.NET 9, same behaviour.
+
 `swift build` alone produces a bare binary; it works, but without the bundle there is no
 `LSUIElement` (so a Dock icon appears) and "Launch at login" cannot register.
 
