@@ -1,6 +1,12 @@
 import AppKit
 import SwiftUI
 
+// ponytail: row geometry is pinned here instead of inherited from List's
+// default, which differs per macOS release — guessing it clipped the last row
+// into the volume slider. Bump if rows ever look cramped.
+private let rowHeight: CGFloat = 28
+private let maxVisibleRows = 6
+
 struct MenuContent: View {
     @ObservedObject var controller: AudioController
     @ObservedObject var prefs: Preferences
@@ -48,13 +54,14 @@ private struct DirectionSection: View {
                 List {
                     ForEach(rows) { row in
                         DeviceRowView(controller: controller, direction: direction, row: row)
+                            .listRowInsets(EdgeInsets())
                     }
                     .onMove { controller.move(direction, from: $0, to: $1) }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .scrollDisabled(true)
-                .frame(height: min(CGFloat(rows.count), 6) * 24 + 4)
+                .scrollDisabled(rows.count <= maxVisibleRows)
+                .frame(height: CGFloat(min(rows.count, maxVisibleRows)) * rowHeight)
             }
 
             levels
@@ -111,7 +118,7 @@ private struct DeviceRowView: View {
                 Text("not connected").font(.caption2).foregroundStyle(.tertiary)
             }
         }
-        .frame(height: 20)
+        .frame(height: rowHeight)
         .contentShape(Rectangle())
         .onTapGesture { if row.isPresent { controller.select(direction, uid: row.uid) } }
         .contextMenu {
