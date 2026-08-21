@@ -8,30 +8,34 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("General") {
+            Section {
                 Toggle("Launch at login", isOn: Binding(get: { launchAtLogin },
                                                         set: { setLaunchAtLogin($0) }))
                 if let loginError {
                     Text(loginError).font(.caption).foregroundStyle(.red)
                 }
+            } header: {
+                header("General")
             }
 
-            Section("Timing") {
+            Section {
                 // Bluetooth stacks settle at different speeds; these are the knobs
                 // to turn when a device slips through.
                 LabeledContent("Settle delay") {
                     Stepper("\(String(prefs.settleDelayMs)) ms",
-                            value: $prefs.settleDelayMs, in: 100...3000, step: 100)
+                            value: $prefs.settleDelayMs, in: 100...3000, step: 50)
                 }
                 LabeledContent("Re-check after") {
                     Stepper("\(String(prefs.reverifyDelayMs)) ms",
-                            value: $prefs.reverifyDelayMs, in: 500...6000, step: 250)
+                            value: $prefs.reverifyDelayMs, in: 500...6000, step: 100)
                 }
                 Text("After a device connects or disconnects, Qmic waits the settle delay, applies your priorities, then checks once more.")
                     .font(.caption).foregroundStyle(.secondary)
+            } header: {
+                header("Timing")
             }
 
-            Section("Ignored devices") {
+            Section {
                 if controller.ignoredRows.isEmpty {
                     Text("None").foregroundStyle(.secondary)
                 } else {
@@ -43,6 +47,8 @@ struct SettingsView: View {
                         }
                     }
                 }
+            } header: {
+                header("Ignored devices")
             }
 
             Section {
@@ -56,7 +62,14 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 420, height: 460)
+        .frame(width: 440, height: 470)
+    }
+
+    private func header(_ title: String) -> some View {
+        Text(title.uppercased())
+            .font(.system(size: 11, weight: .semibold))
+            .tracking(0.66)
+            .foregroundStyle(.secondary)
     }
 
     private var launchAtLogin: Bool {
