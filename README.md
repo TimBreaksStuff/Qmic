@@ -20,15 +20,17 @@ make install    # copy to /Applications and launch
 
 ## Use
 
-The menu shows one priority list per direction. Drag to reorder — the topmost device that is
-currently connected becomes the default. Click a device to switch to it right now. Right-click
-for *Make Top Priority*, *Use Now*, and *Ignore This Device*.
+The menu shows one priority list per direction. Drag a device up or down to reorder — the topmost
+device that is currently connected becomes the default. Click a device to switch to it right now.
+Right-click for *Make Top Priority*, *Use Now*, and *Ignore This Device*.
 
 Priorities are applied when a device appears or disappears (and once at launch), **not** when the
 default device changes. That is deliberate: picking a different device in Control Center sticks
-until the next connect or disconnect, so the app never fights you.
+until the next connect or disconnect, so the app never fights you. *Apply Now* re-asserts the
+priority order on demand, which is the only way back after a manual pick short of replugging
+something.
 
-Settings (the *Settings…* button in the menu) has launch-at-login, the ignore list, and the two timing
+Settings (the *Settings* button in the menu) has launch-at-login, the ignore list, and the two timing
 knobs — the settle delay before applying, and the re-check afterwards. Raise them if a Bluetooth
 device occasionally slips through; macOS asserts its own choice a moment after a device connects,
 and these decide how long Qmic waits it out.
@@ -47,3 +49,6 @@ defaults read com.qmic.Qmic                          # inspect persisted priorit
 Phases 0–4 of the plan are implemented: the device layer, the enforcement loop, the priority
 menu, volume/gain/mute, per-device ignore, launch at login and settings. Aggregate devices
 (phase 5) and signing/notarization/App Store distribution (phase 6, needs full Xcode) are not.
+
+The menu and settings follow the visual redesign. Reordering does **not** use `List`/`.onMove`:
+see the note in [implement.md](implement.md#drag-reordering-inside-a-menubarextra).

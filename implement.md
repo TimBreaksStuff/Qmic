@@ -92,6 +92,21 @@ active device.
 *Check:* set the built-in mic above AirPods, connect AirPods, confirm output switches to AirPods and
 input stays on the built-in mic.
 
+#### Drag reordering inside a MenuBarExtra
+
+`List` with `.onMove` is the obvious way to do this and it does not work here. Its reorder is an
+AppKit drag session, and the non-activating `NSPanel` that `MenuBarExtra(.window)` puts the content
+in never delivers one — the panel dismisses instead of tracking the drag. A row-level
+`.onTapGesture` (click-to-switch) also wins the mouse-down before the List's recognizer starts.
+
+So the rows are a plain `VStack` driven by a SwiftUI `DragGesture`, which never leaves SwiftUI.
+Each time the pointer crosses one row height the move is committed and the drag offset is rebased,
+so the dragged row keeps tracking the cursor. `minimumDistance: 3` leaves click-to-switch working.
+
+Two consequences: the row height is a constant the drag maths measures in (so it cannot be left to
+`List`'s per-release default), and without a `List` there is no scrolling — every device is shown
+and the menu grows with the list.
+
 ### Phase 3 — controls (~2h)
 Output volume slider, input gain slider, mute toggle, per-device "ignore" flag to hide clutter from
 the menu and from priority resolution.
