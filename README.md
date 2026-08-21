@@ -37,6 +37,7 @@ and these decide how long Qmic waits it out.
 
 ```sh
 .build/debug/Qmic --devices                          # dump devices and the three defaults
+/Applications/Qmic.app/Contents/MacOS/Qmic --login-item status   # enable | disable | status
 QMIC_DEBUG=1 ./Qmic.app/Contents/MacOS/Qmic          # log every enforcement decision
 defaults read com.qmic.Qmic                          # inspect persisted priority lists
 ```
