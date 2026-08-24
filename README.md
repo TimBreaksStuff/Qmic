@@ -12,6 +12,13 @@ becomes the default whenever devices come or go.
 
 Design notes and the reasoning behind the behaviour live in [implement.md](implement.md).
 
+p>
+
+
+## Installp align="center">
+  <img src="docs/menu.png" alt="The Qmic menu bar panel: one priority list per direction, with volume and gain sliders" width="480">
+</p>
+
 ## Install (macOS)
 
 No release binaries yet — build it yourself. Only the Command Line Tools are required; Xcode is
@@ -90,6 +97,7 @@ that combination does not work inside a `MenuBarExtra`; see the note in
 Sources/Qmic/          the macOS app — one flat module
 windows/Qmic.Windows/  the Windows port
 Resources/Info.plist   bundle metadata, LSUIElement
+docs/                  screenshots used by this README
 Makefile               build, bundle, install
 implement.md           design and reasoning
 ```
